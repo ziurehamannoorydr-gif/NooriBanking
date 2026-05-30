@@ -1,0 +1,604 @@
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+  <title>بانکداری الکترونیکی</title>
+
+  <!-- Bootstrap 5 -->
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.rtl.min.css" rel="stylesheet">
+
+  <!-- Font -->
+  <link href="https://fonts.googleapis.com/css2?family=Vazirmatn:wght@300;400;500;700&display=swap" rel="stylesheet">
+
+  <!-- Bootstrap Icons -->
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css">
+
+  <style>
+
+    *{
+      font-family: 'Vazirmatn', sans-serif;
+    }
+
+    body{
+      background: #f4f7fb;
+      overflow-x: hidden;
+    }
+
+    .navbar{
+      background: rgba(10,37,64,0.95);
+      backdrop-filter: blur(10px);
+    }
+
+    .navbar-brand{
+      color: #d4af37 !important;
+      font-weight: bold;
+      font-size: 28px;
+    }
+
+    .nav-link{
+      color: white !important;
+      margin-left: 15px;
+      transition: .3s;
+    }
+
+    .nav-link:hover{
+      color: #d4af37 !important;
+    }
+
+    .hero{
+      min-height: 100vh;
+      background: linear-gradient(135deg,#0a2540,#2563eb);
+      color: white;
+      display: flex;
+      align-items: center;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .hero::before{
+      content: '';
+      position: absolute;
+      width: 500px;
+      height: 500px;
+      background: rgba(255,255,255,0.05);
+      border-radius: 50%;
+      top: -150px;
+      left: -150px;
+    }
+
+    .hero h1{
+      font-size: 60px;
+      font-weight: 700;
+      line-height: 1.5;
+    }
+
+    .hero p{
+      color: #dbeafe;
+      font-size: 18px;
+      line-height: 2;
+    }
+
+    .btn-gold{
+      background: #d4af37;
+      color: #0a2540;
+      font-weight: bold;
+      border-radius: 12px;
+      padding: 14px 30px;
+      transition: .3s;
+    }
+
+    .btn-gold:hover{
+      transform: translateY(-5px);
+      background: #facc15;
+    }
+
+    .btn-outline-light{
+      border-radius: 12px;
+      padding: 14px 30px;
+    }
+
+    .bank-card{
+      width: 100%;
+      max-width: 420px;
+      height: 250px;
+      background: rgba(255,255,255,0.15);
+      backdrop-filter: blur(15px);
+      border-radius: 25px;
+      padding: 30px;
+      box-shadow: 0 15px 35px rgba(0,0,0,0.3);
+      position: relative;
+    }
+
+    .chip{
+      width: 70px;
+      height: 50px;
+      background: gold;
+      border-radius: 10px;
+    }
+
+    .card-number{
+      letter-spacing: 4px;
+      font-size: 24px;
+      margin-top: 40px;
+    }
+
+    .services{
+      padding: 100px 0;
+    }
+
+    .section-title{
+      margin-bottom: 60px;
+    }
+
+    .section-title h2{
+      font-size: 42px;
+      font-weight: bold;
+      color: #0a2540;
+    }
+
+    .service-box{
+      background: white;
+      border-radius: 25px;
+      padding: 40px 30px;
+      text-align: center;
+      transition: .3s;
+      box-shadow: 0 5px 25px rgba(0,0,0,0.05);
+      height: 100%;
+    }
+
+    .service-box:hover{
+      transform: translateY(-10px);
+    }
+
+    .service-icon{
+      width: 90px;
+      height: 90px;
+      background: #eff6ff;
+      color: #2563eb;
+      margin: auto;
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 40px;
+      margin-bottom: 25px;
+    }
+
+    .dashboard{
+      background: #0a2540;
+      color: white;
+      padding: 100px 0;
+    }
+
+    .dashboard-card{
+      background: rgba(255,255,255,0.08);
+      border-radius: 20px;
+      padding: 30px;
+      backdrop-filter: blur(10px);
+    }
+
+    .balance{
+      font-size: 40px;
+      color: #4ade80;
+      font-weight: bold;
+    }
+
+    .mobile-section{
+      padding: 100px 0;
+    }
+
+    .phone{
+      width: 300px;
+      height: 600px;
+      background: #0a2540;
+      border-radius: 40px;
+      padding: 20px;
+      margin: auto;
+      box-shadow: 0 20px 40px rgba(0,0,0,0.2);
+    }
+
+    .phone-screen{
+      width: 100%;
+      height: 100%;
+      background: white;
+      border-radius: 30px;
+      padding: 20px;
+    }
+
+    .footer{
+      background: #0a2540;
+      color: white;
+      padding: 50px 0;
+      text-align: center;
+    }
+
+    @media(max-width: 992px){
+
+      .hero{
+        text-align: center;
+        padding-top: 120px;
+      }
+
+      .hero h1{
+        font-size: 42px;
+      }
+
+      .bank-card{
+        margin: 50px auto 0;
+      }
+
+    }
+
+  </style>
+
+</head>
+<body>
+
+<!-- Navbar -->
+
+<nav class="navbar navbar-expand-lg fixed-top">
+  <div class="container">
+
+    <a class="navbar-brand" href="login.html">
+      Noori Bank
+    </a>
+
+    <button class="navbar-toggler bg-light" type="button" data-bs-toggle="collapse" data-bs-target="#menu">
+      <span class="navbar-toggler-icon"></span>
+    </button>
+
+    <div class="collapse navbar-collapse" id="menu">
+
+      <ul class="navbar-nav ms-auto">
+
+        <li class="nav-item">
+          <a class="nav-link" href="#hero">خانه</a>
+        </li>
+
+        <li class="nav-item">
+          <a class="nav-link" href="#services">خدمات</a>
+        </li>
+
+        <li class="nav-item">
+          <a class="nav-link" href="#dashboard">انتقال پول</a>
+        </li>
+
+        <li class="nav-item">
+          <a class="nav-link" href="#">وام</a>
+        </li>
+
+        <li class="nav-item">
+          <a class="nav-link" href="wa.me/0773475232">تماس</a>
+        </li>
+
+      </ul>
+
+    </div>
+
+  </div>
+</nav>
+
+<!-- Hero -->
+
+<section class="hero" id="hero">
+
+  <div class="container">
+
+    <div class="row align-items-center">
+
+      <div class="col-lg-6">
+
+        <h1>
+          بانکداری دیجیتال
+          نسل جدید
+        </h1>
+
+        <p class="my-4">
+          مدیریت حساب‌ها، انتقال پول، پرداخت قبوض و کنترل کامل امور مالی
+          با طراحی مدرن و امنیت فوق‌العاده.
+        </p>
+
+        <div class="d-flex gap-3 flex-wrap">
+
+          <a href="#" class="btn btn-gold">
+        اطلاع بیشتر
+          </a>
+
+          
+
+        </div>
+
+      </div>
+
+      <div class="col-lg-6 text-center" >
+
+        <div class="bank-card mx-auto">
+
+          <div class="chip"></div>
+
+          <div class="card-number">
+            4587 2245 9987 1123
+          </div>
+
+          <div class="d-flex justify-content-between mt-5">
+
+            <div>
+              <small>Card Holder</small>
+              <h5>Ziyaulrahman Noori</h5>
+            </div>
+
+            <div>
+              <small>Expires</small>
+              <h5>12/30</h5>
+            </div>
+
+          </div>
+
+        </div>
+
+      </div>
+
+    </div>
+
+  </div>
+
+</section>
+
+<!-- Services -->
+
+<section class="services" id="services">
+
+  <div class="container">
+
+    <div class="section-title text-center">
+
+      <h2>خدمات بانکی</h2>
+
+      <p class="text-muted mt-3">
+        همه خدمات مورد نیاز شما در یک سیستم حرفه‌ای
+      </p>
+
+    </div>
+
+    <div class="row g-4">
+
+      <div class="col-md-6 col-lg-3">
+
+        <div class="service-box">
+
+          <div class="service-icon">
+            <i class="bi bi-send"></i>
+          </div>
+
+          <h4>انتقال پول</h4>
+
+          <p class="text-muted mt-3">
+            انتقال سریع و امن پول به تمام بانک‌ها.
+          </p>
+
+        </div>
+
+      </div>
+
+      <div class="col-md-6 col-lg-3">
+
+        <div class="service-box">
+
+          <div class="service-icon">
+            <i class="bi bi-credit-card"></i>
+          </div>
+
+          <h4>مدیریت کارت</h4>
+
+          <p class="text-muted mt-3">
+            کنترل کامل کارت‌های بانکی و رمزها.
+          </p>
+
+        </div>
+
+      </div>
+
+      <div class="col-md-6 col-lg-3">
+
+        <div class="service-box">
+
+          <div class="service-icon">
+            <i class="bi bi-receipt"></i>
+          </div>
+
+          <h4>پرداخت قبوض</h4>
+
+          <p class="text-muted mt-3">
+            پرداخت برق، آب، اینترنت و سایر خدمات.
+          </p>
+
+        </div>
+
+      </div>
+
+      <div class="col-md-6 col-lg-3">
+
+        <div class="service-box">
+
+          <div class="service-icon">
+            <i class="bi bi-cash-stack"></i>
+          </div>
+
+          <h4>وام آنلاین</h4>
+
+          <p class="text-muted mt-3">
+            درخواست و مدیریت وام به‌صورت آنلاین.
+          </p>
+
+        </div>
+
+      </div>
+
+    </div>
+
+  </div>
+
+</section>
+
+<!-- Dashboard -->
+
+<section class="dashboard" id="dashboard">
+
+  <div class="container">
+
+    <div class="section-title text-center text-white">
+
+      <h2>داشبورد مالی</h2>
+
+      <p class="mt-3 text-light">
+        نمایش زنده اطلاعات حساب و تراکنش‌ها
+      </p>
+
+    </div>
+
+    <div class="row g-4">
+
+      <div class="col-lg-4">
+
+        <div class="dashboard-card">
+
+          <h5>موجودی کل</h5>
+
+          <div class="balance mt-4">
+            125,000 AFN
+          </div>
+
+        </div>
+
+      </div>
+
+      <div class="col-lg-4">
+
+        <div class="dashboard-card">
+
+          <h5>درآمد ماهانه</h5>
+
+          <div class="balance mt-4">
+            +45,000 AFN
+          </div>
+
+        </div>
+
+      </div>
+
+      <div class="col-lg-4">
+
+        <div class="dashboard-card">
+
+          <h5>امنیت حساب</h5>
+
+          <p class="mt-4">
+            تایید دو مرحله‌ای و رمزنگاری پیشرفته فعال است.
+          </p>
+
+        </div>
+
+      </div>
+
+    </div>
+
+  </div>
+
+</section>
+
+<!-- Mobile App -->
+
+<section class="mobile-section">
+
+  <div class="container">
+
+    <div class="row align-items-center">
+
+      <div class="col-lg-6">
+
+        <h2 class="fw-bold mb-4">
+          اپلیکیشن موبایل بانک
+        </h2>
+
+        <p class="text-muted lh-lg">
+          مدیریت کامل حساب‌های بانکی در هر زمان و مکان
+          با طراحی سریع، مدرن و امن.
+        </p>
+
+        <a href="#" class="btn btn-gold mt-3">
+          دانلود اپلیکیشن
+        </a>
+
+      </div>
+
+      <div class="col-lg-6">
+
+        <div class="phone">
+
+          <div class="phone-screen">
+
+            <div class="bg-primary text-white rounded-4 p-4">
+
+              <small>موجودی حساب</small>
+
+              <h2 class="mt-3">
+                125K AFN
+              </h2>
+
+            </div>
+
+            <div class="mt-4">
+
+              <div class="d-flex justify-content-between mb-3">
+                <span>انتقال پول</span>
+                <strong>-2,000 AFN</strong>
+              </div>
+
+              <div class="d-flex justify-content-between mb-3">
+                <span>پرداخت قبض</span>
+                <strong>-500 AFN</strong>
+              </div>
+
+              <div class="d-flex justify-content-between">
+                <span>دریافت</span>
+                <strong>+8,000 AFN</strong>
+              </div>
+
+            </div>
+
+          </div>
+
+        </div>
+
+      </div>
+
+    </div>
+
+  </div>
+
+</section>
+
+<!-- Footer -->
+
+<footer class="footer">
+
+  <div class="container">
+
+    <h3>Noori Digital Bank</h3>
+
+    <p class="mt-3 text-light">
+      سیستم مدرن بانکداری الکترونیکی با امنیت بالا
+    </p>
+
+  </div>
+
+</footer>
+
+<!-- Bootstrap JS -->
+
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+
+</body>
+</html>
